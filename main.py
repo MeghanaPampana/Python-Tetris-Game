@@ -229,12 +229,12 @@ def play():
                 screen.blit(self.buttonSurface, self.buttonRect)
 
         def bac():
-            while True:
-                mixer.music.stop()
-                main_menu()
+            mixer.music.stop()
+            main_menu()
         
         def quit_game():
             pygame.quit()
+            sys.exit()
 
         def gameover_time():
             paused = True
@@ -243,6 +243,7 @@ def play():
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         pygame.quit()
+                        sys.exit()
                     if event.type == pygame.KEYDOWN:   
                         if event.key == pygame.K_m:
                             mixer.music.pause()   
@@ -272,6 +273,7 @@ def play():
                 for event in pygame.event.get():
                     if event.type == pygame.QUIT:
                         pygame.quit()
+                        sys.exit()
                     if event.type == pygame.KEYDOWN:
                         if event.key == pygame.K_p:
                             paused = False
@@ -293,9 +295,9 @@ def play():
                 pygame.display.update()
             clock.tick(5)
 
-        ButtonGame(80, 550, 180, 70, 'Restart', strt)
-        ButtonGame(280, 550, 180, 70, 'Back', bac)
-        ButtonGame(480, 550, 180, 70, 'Quit', quit_game)
+        ButtonGame(60, 550, 160, 70, 'Restart', strt)
+        ButtonGame(240, 550, 160, 70, 'Back', bac)
+        ButtonGame(420, 550, 160, 70, 'Quit', quit_game)
 
         done = False
         clock = pygame.time.Clock()
@@ -309,6 +311,11 @@ def play():
         fall_speed = 1.0
 
         pressing_down = False
+        
+        pygame.event.clear()
+        while pygame.mouse.get_pressed()[0]:
+            pygame.event.pump()
+        
         while not done:
 
             if game.figure is None:
